@@ -364,7 +364,16 @@ def download_capnobase(
 
                 progress.update(1)
 
+    print("\nРезультаты загрузки BIDMC")
+    print(f"Записей:    {len(records)}")
+    print(f"Скачано:    {downloaded}")
+    print(f"Пропущено:  {skipped}")
+    print(f"Ошибок:     {len(errors)}")
+    print(f"Каталог:    {path.resolve()}")
+
     for filename, error in errors:
+        print("\nНе удалось скачать:")
+
         print(f"{filename}: {error}")
 
     if errors:
